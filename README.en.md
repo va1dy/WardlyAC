@@ -1,7 +1,6 @@
 # WardlyAC
 
 <p>
-  <img src="assets/logo.webp" width="160" alt="WardlyAC"><br><br>
   <a href="https://www.wardly.ryzn.pro"><img src="https://img.shields.io/badge/web-wardly.ryzn.pro-5ea2ff.svg" alt="Website"></a>
   <a href="https://www.wardly.ryzn.pro/register"><img src="https://img.shields.io/badge/key-FREE-22c55e.svg" alt="Free Key"></a>
   <a href="https://www.wardly.ryzn.pro/wiki"><img src="https://img.shields.io/badge/docs-wiki-8b5cf6.svg" alt="Wiki"></a>
