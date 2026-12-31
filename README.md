@@ -2,95 +2,95 @@
 
 # WardlyAC
 
-**Cloud ML PvP Anti-Cheat for Minecraft 1.17 - 1.21.11 (Java 17 - 25)**
+**Облачный ML-античит для PvP · Minecraft 1.17 - 1.21.11 (Java 17 - 25)**
 
-Detects Smooth KillAura, AimAssist, and SnapAura in the cloud with **0.00 ms TPS impact**.
-Available as a **standalone Grim-free Pure ML plugin** (`wardlyac-ml.jar`) or **ML + GrimAC** (`wardlyac-full.jar`).
+Ловит Smooth KillAura, AimAssist и SnapAura в облаке с нагрузкой **0.00 мс на TPS**.
+Доступен как **чистый ML-плагин без Grim** (`wardlyac-ml.jar`) или **ML + GrimAC** (`wardlyac-full.jar`).
 
 [![Website](https://img.shields.io/badge/Website-wardly.ryzn.pro-5ea2ff?style=flat-square)](https://www.wardly.ryzn.pro)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.17--1.21.11-4ade80?style=flat-square)](https://www.wardly.ryzn.pro/wiki)
 [![Java](https://img.shields.io/badge/Java-17--25-f59e0b?style=flat-square)](https://www.wardly.ryzn.pro/wiki)
 [![License: GPLv3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](./LICENSE)
 
-[Website](https://www.wardly.ryzn.pro) · [Dashboard & Free Key](https://www.wardly.ryzn.pro/register) · [Wiki](https://www.wardly.ryzn.pro/wiki)
+[Сайт](https://www.wardly.ryzn.pro) · [Панель и бесплатный ключ](https://www.wardly.ryzn.pro/register) · [Вики](https://www.wardly.ryzn.pro/wiki)
 
-**English** · [Русский](README.ru.md)
+**Русский** · [English](README.en.md)
 
 </div>
 
 ---
 
-## Two Editions
+## Две версии плагина
 
-| Edition | JAR | Size | Contents | Best For |
+| Версия | JAR | Размер | Состав | Для чего подходит |
 |---|---|---:|---|---|
-| **Pure ML** | `wardlyac-ml.jar` | ~5.2 MB | Cloud ML combat detection only (**0 `ac.grim.*` classes**, 2 daemon threads) | Running as a second layer on top of Grim, Vulcan, Matrix, Polar, etc. |
-| **ML + GrimAC** | `wardlyac-full.jar` | ~12.9 MB | Cloud ML + full GrimAC movement & world checks + `/ac tags`, `/ac fakeplayer` | All-in-one anti-cheat solution |
+| **Чистый ML** | `wardlyac-ml.jar` | ~5.2 MB | Только облачный ML-детект боя (**0 классов `ac.grim.*`**, 2 daemon-потока) | Второй слой поверх Grim, Vulcan, Matrix, Polar и др. |
+| **ML + GrimAC** | `wardlyac-full.jar` | ~12.9 MB | Облачный ML + полные проверки GrimAC + `/ac tags`, `/ac fakeplayer` | Всё в одном JAR |
 
-Both editions emit **Java 17 bytecode** (`major 61`) and run natively on **Java 17 through Java 25** across Paper, Purpur, and Leaf **1.17 - 1.21.11**.
-
----
-
-## Real TPS / MSPT Impact (Spark)
-
-Measured with [Spark](https://spark.lucko.me/) on **GraalVM Java 25**:
-
-- **Test server with 55+ plugins** ([Spark report](https://spark.lucko.me/1KwBq6usWj)):
-  - TPS: **`20.0`** (5s - 15m), MSPT median **`0.9 ms`**
-  - WardlyAC on Main `Server thread`: **`0.00 ms` (`0.000%`)**
-  - All threads profile ([Spark report](https://spark.lucko.me/yP23FEMkLy)): WardlyAC async threads **`0.00 ms`**, PacketEvents Netty **`0.010%`** (`~0.010 ms/tick`)
-- **Minimal server (WardlyAC + Spark only):**
-  - TPS: **`20.0`**, MSPT **`0.1 / 0.1 / 0.1 ms`**, Process CPU **`0%`**
-
-All heavy ML inference runs off-server in the WardlyAC Cloud — the plugin is a lightweight thin client streaming compact binary combat frames over WSS (`49 B/tick`, ~8.5 Kbit/s per active fighter).
+Обе версии собраны под **байт-код Java 17** (`major 61`) и нативно работают на **Java 17 - 25** (Paper, Purpur и Leaf **1.17 - 1.21.11**).
 
 ---
 
-## Quick Start
+## Реальный замер TPS / MSPT (Spark)
 
-1. Register at **[www.wardly.ryzn.pro](https://www.wardly.ryzn.pro/register)** (FREE plan protects up to 2 servers).
-2. Download `wardlyac-ml.jar` (Pure ML) or `wardlyac-full.jar` (ML + Grim) from your profile.
-3. Put the JAR into `/plugins` and restart your server.
-4. Connect your license key in-game or from console:
+Проверено через [Spark](https://spark.lucko.me/) на **GraalVM Java 25**:
+
+- **Тестовый сервер с 55+ плагинами** ([Spark отчёт](https://spark.lucko.me/1KwBq6usWj)):
+  - TPS: **`20.0`** (5s - 15m), медиана MSPT **`0.9 ms`**
+  - WardlyAC на главном `Server thread`: **`0.00 ms` (`0.000%`)**
+  - Все потоки ([Spark отчёт](https://spark.lucko.me/yP23FEMkLy)): фоновые потоки WardlyAC **`0.00 ms`**, PacketEvents Netty **`0.010%`** (`~0.010 ms/tick`)
+- **Минимальный сервер (только WardlyAC + Spark):**
+  - TPS: **`20.0`**, MSPT **`0.1 / 0.1 / 0.1 ms`**, CPU **`0%`**
+
+Вся обработка ML выполняется в облаке WardlyAC - плагин остаётся лёгким тонким клиентом и отправляет компактный бинарный поток боя по WSS (`49 Б/тик`, ~8.5 Кбит/с на активного игрока в PvP).
+
+---
+
+## Быстрый старт
+
+1. Зарегистрируйся на **[www.wardly.ryzn.pro](https://www.wardly.ryzn.pro/register)** (бесплатный тариф FREE защищает до 2 серверов).
+2. Скачай `wardlyac-ml.jar` (Чистый ML) или `wardlyac-full.jar` (ML + Grim) в личном кабинете.
+3. Положи JAR в папку `/plugins` и перезапусти сервер.
+4. Привяжи ключ в игре или из консоли:
    ```text
-   /ac key <YOUR_LICENSE_KEY>
+   /ac key <ТВОЙ_КЛЮЧ>
    ```
-5. Switch models anytime without changing your key:
+5. Переключай модели в любой момент без смены ключа:
    ```text
    /ac model pro
    /ac model flash
    ```
 
-### Commands
+### Команды
 
-- `/ac status` — connection state, active model, quota info
-- `/ac key <key>` — bind license key and connect to cloud
-- `/ac model [id|auto]` — list or switch active ML model (`flash`, `pro`, `test`, legacy checkpoints)
-- `/ac alerts` — toggle ML alerts for yourself
-- `/ac inspect <player>` — open combat probability inspection GUI
-- `/ac telemetry <on|off>` — enable telemetry for `-25%` quota consumption
-- `/ac reload` — reload `wardly.yml`
+- `/ac status` - статус подключения, активная модель и лимиты
+- `/ac key <key>` - привязать ключ и подключиться к облаку
+- `/ac model [id|auto]` - список моделей или переключение (`flash`, `pro`, `test`, legacy-чекпоинты)
+- `/ac alerts` - включить/выключить ML-алерты
+- `/ac inspect <player>` - GUI проверки вероятностей по игроку
+- `/ac telemetry <on|off>` - включить телеметрию (`-25%` к расходу квоты)
+- `/ac reload` - перезагрузить `wardly.yml`
 
 ---
 
-## Build from Source
+## Сборка из исходников
 
-Requires **Java 21+** toolchain to compile (outputs Java 17 bytecode compatible with Java 17 - 25):
+Для компиляции нужен toolchain **Java 21+** (на выходе байт-код Java 17 для **Java 17 - 25**):
 
 ```bash
 ./gradlew :ml-only:shadowJar :bukkit:shadowJar --console=plain
 ```
 
-Outputs:
-- `ml-only/build/libs/wardlyac-ml.jar` (standalone Pure ML, zero Grim classes)
+Результаты сборки:
+- `ml-only/build/libs/wardlyac-ml.jar` (чистый ML, 0 классов Grim)
 - `bukkit/build/libs/wardlyac-full.jar` (ML + GrimAC)
 
 ---
 
-## License & Credits
+## Лицензия и благодарности
 
-This repository contains the **open-source client plugin layer** of WardlyAC, released under the **[GNU General Public License v3.0](./LICENSE)** in full compliance with **[GrimAC](https://github.com/GrimAnticheat/Grim)** (on which `wardlyac-full.jar` is based).
+Этот репозиторий содержит **открытую клиентскую часть** плагина WardlyAC под лицензией **[GNU General Public License v3.0](./LICENSE)** в полном соответствии с лицензией **[GrimAC](https://github.com/GrimAnticheat/Grim)**.
 
-- Powered by **[PacketEvents](https://github.com/retrooper/packetevents)**
-- `wardlyac-full.jar` built on **[GrimAC](https://github.com/GrimAnticheat/Grim)** (GPLv3)
-- `wardlyac-ml.jar` (`ml-only/`) is a standalone module with **zero GrimAC code**
+- Работает на **[PacketEvents](https://github.com/retrooper/packetevents)**
+- `wardlyac-full.jar` основан на **[GrimAC](https://github.com/GrimAnticheat/Grim)** (GPLv3)
+- `wardlyac-ml.jar` (`ml-only/`) - отдельный модуль **без кода GrimAC**
