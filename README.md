@@ -16,17 +16,6 @@ Available as a **standalone Grim-free Pure ML plugin** (`wardlyac-ml.jar`) or **
 
 </div>
 
----
-
-## Demo
-
-> _Demo GIF coming soon — KillAura / Smooth AimAssist detection + `/ac inspect` GUI + live Spark TPS profile._
-
-<!-- Replace with your recorded GIF:
-<p align="center">
-  <img src="docs/demo.gif" alt="WardlyAC Detection Demo" width="760" />
-</p>
--->
 
 ---
 
