@@ -1,0 +1,33 @@
+package ac.wardly.ml;
+
+public record CombatTick(
+        long tick,
+        float yaw,
+        float pitch,
+        float deltaYaw,
+        float deltaPitch,
+        double px,
+        double py,
+        double pz,
+        double tx,
+        double ty,
+        double tz,
+        double dist,
+        double angleDiff,
+        double eyeHeight,
+        double targetHeight,
+        double targetHalfWidth,
+        int hasTarget,
+        int isSwing,
+        int isAttack,
+        int onGround,
+        int isTeleportBreak,
+        int ping,
+        long attackDtNs,
+        double playerDx,
+        double playerDy,
+        double playerDz,
+        int targetSwitched,
+        int playerHurt,
+        int nonStandardPhysics
+) {}

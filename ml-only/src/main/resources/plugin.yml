@@ -1,0 +1,32 @@
+name: WardlyAC
+version: '2.0.0-ML'
+main: ac.wardly.ml.WardlyMlPlugin
+api-version: '1.13'
+author: Wardly
+website: https://wardlyac.wairon.qzz.io
+description: Pure Cloud ML PvP Anti-Cheat (zero Grim dependencies)
+folia-supported: true
+softdepend:
+  - ViaVersion
+  - ViaBackwards
+  - ViaRewind
+  - PlaceholderAPI
+  - LuckPerms
+commands:
+  wardlyac:
+    description: WardlyAC Pure ML command
+    aliases: [ac]
+    usage: /ac <status|key|model|alerts|buffer|inspect|compare|telemetry|reload|testban>
+permissions:
+  wardlyac.alerts:
+    description: Receive WardlyAC ML alerts
+    default: op
+  wardlyac.reload:
+    description: Manage WardlyAC key, model, telemetry and config
+    default: op
+  grim.alerts:
+    description: Legacy alerts permission compatibility
+    default: op
+  grim.reload:
+    description: Legacy reload permission compatibility
+    default: op
